@@ -1,4 +1,57 @@
 {
   "schema": 1,
-  "extensions": []
+  "extensions": [
+    {
+      "id": "docx",
+      "name": "Word documents (.docx)",
+      "description": "Own layout engine for Word files. Keeps page size, fonts, tables and images as in the original.",
+      "package": "app.litereader.ext.docx",
+      "versionCode": 1,
+      "versionName": "0.1.0",
+      "apiVersion": 1,
+      "formats": [
+        "docx",
+        "docm",
+        "dotx"
+      ],
+      "apk": "https://github.com/shadow-master31/litereader/releases/download/0.9/app.litereader.ext.docx-0.1.0.apk",
+      "sha256": "9735a25e68c77d93720a3f55e94d87b90c01c85000d0e22dbf0f54b69dcb8814",
+      "size": 1493680
+    },
+    {
+      "id": "mupdf",
+      "name": "PDF, e-books and more (MuPDF)",
+      "description": "PDF, XPS, EPUB, MOBI, FB2, comics, SVG, plain text and images. Also shows Word files as plain text if the Word reader is not installed.",
+      "package": "app.litereader.ext.mupdf",
+      "versionCode": 1,
+      "versionName": "0.1.0",
+      "apiVersion": 1,
+      "formats": [
+        "pdf",
+        "xps",
+        "oxps",
+        "epub",
+        "mobi",
+        "fb2",
+        "cbz",
+        "svg",
+        "txt",
+        "html",
+        "htm",
+        "xhtml",
+        "jpg",
+        "jpeg",
+        "png",
+        "gif",
+        "bmp",
+        "tif",
+        "tiff",
+        "xlsx",
+        "pptx"
+      ],
+      "apk": "https://github.com/shadow-master31/litereader/releases/download/0.9/app.litereader.ext.mupdf-0.1.0.apk",
+      "sha256": "7a2701bfb320c6cf4183a05ce80f4f80bb2f6c9bca134a40de9fc786aad582f1",
+      "size": 7346884
+    }
+  ]
 }
