@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <application
+        android:allowBackup="false"
+        android:label="Word documents (.docx)"
+        android:hasCode="true">
+
+        <service
+            android:name=".ExtensionMarker"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="app.litereader.EXTENSION" />
+            </intent-filter>
+        </service>
+
+        <meta-data android:name="litereader.api" android:value="1" />
+        <meta-data android:name="litereader.class" android:value="app.litereader.ext.docx.DocxExtension" />
+        <meta-data android:name="litereader.formats" android:value="docx,docm,dotx" />
+        <meta-data android:name="litereader.fallback" android:value="" />
+        <meta-data android:name="litereader.title" android:value="Word documents (.docx)" />
+    </application>
+</manifest>

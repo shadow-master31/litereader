@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <application
+        android:allowBackup="false"
+        android:label="PDF, e-books and more (MuPDF)"
+        android:hasCode="true"
+        android:extractNativeLibs="true">
+
+        <service
+            android:name=".ExtensionMarker"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="app.litereader.EXTENSION" />
+            </intent-filter>
+        </service>
+
+        <meta-data android:name="litereader.api" android:value="1" />
+        <meta-data android:name="litereader.class" android:value="app.litereader.ext.mupdf.MuPdfExtension" />
+        <meta-data android:name="litereader.formats" android:value="pdf,xps,oxps,epub,mobi,fb2,cbz,svg,txt,html,htm,xhtml,jpg,jpeg,png,gif,bmp,tif,tiff,xlsx,pptx" />
+        <meta-data android:name="litereader.fallback" android:value="docx,docm,dotx" />
+        <meta-data android:name="litereader.title" android:value="PDF, e-books and more (MuPDF)" />
+    </application>
+</manifest>
