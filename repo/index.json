@@ -14,8 +14,8 @@
         "docm",
         "dotx"
       ],
-      "apk": "https://github.com/shadow-master31/litereader/releases/download/0.9/app.litereader.ext.docx-0.1.0.apk",
-      "sha256": "9735a25e68c77d93720a3f55e94d87b90c01c85000d0e22dbf0f54b69dcb8814",
+      "apk": "https://github.com/shadow-master31/litereader/releases/download/0.0001/app.litereader.ext.docx-0.1.0.apk",
+      "sha256": "9b248ede816da4ce34f363169a9bf16049d86a7406a648b36d8565afc1c55fd9",
       "size": 1493680
     },
     {
@@ -49,8 +49,8 @@
         "xlsx",
         "pptx"
       ],
-      "apk": "https://github.com/shadow-master31/litereader/releases/download/0.9/app.litereader.ext.mupdf-0.1.0.apk",
-      "sha256": "7a2701bfb320c6cf4183a05ce80f4f80bb2f6c9bca134a40de9fc786aad582f1",
+      "apk": "https://github.com/shadow-master31/litereader/releases/download/0.0001/app.litereader.ext.mupdf-0.1.0.apk",
+      "sha256": "a366e890f5e97ab1c35991175d06e54328be3a36123a8dd2bfd87edb485dac79",
       "size": 7346884
     }
   ]
