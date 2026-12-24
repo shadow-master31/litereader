@@ -90,11 +90,13 @@ jobs:
       - name: Update reader list on the default branch
         run: |
           cp repo/index.json "$RUNNER_TEMP/index.json"
-          git fetch origin "${{ github.event.repository.default_branch }}"
-          git checkout -f "${{ github.event.repository.default_branch }}"
+          BRANCH="${{ github.event.repository.default_branch }}"
+          git fetch origin "$BRANCH"
+          # Start from the branch as it is on GitHub right now, not the checkout's stale copy.
+          git checkout -f -B "$BRANCH" "origin/$BRANCH"
           mkdir -p repo && cp "$RUNNER_TEMP/index.json" repo/index.json
           git config user.name "github-actions"
           git config user.email "actions@users.noreply.github.com"
           git add repo/index.json
           git diff --cached --quiet || git commit -m "Reader list for $TAG"
-          git push origin "HEAD:${{ github.event.repository.default_branch }}"
+          git push origin "HEAD:$BRANCH" || { git pull --rebase origin "$BRANCH" && git push origin "HEAD:$BRANCH"; }
