@@ -36,8 +36,18 @@ jobs:
 
       - name: Restore signing key
         run: |
-          echo "${{ secrets.LR_KEYSTORE_BASE64 }}" | base64 -d > "$RUNNER_TEMP/release.jks"
+          echo "${{ secrets.LR_KEYSTORE_BASE64 }}" | tr -d ' \n\r' | base64 -d > "$RUNNER_TEMP/release.jks"
           echo "LR_KEYSTORE=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
+
+      - name: Check signing key
+        env:
+          LR_KEYSTORE_PASSWORD: ${{ secrets.LR_KEYSTORE_PASSWORD }}
+          LR_KEY_ALIAS: ${{ secrets.LR_KEY_ALIAS }}
+        run: |
+          test -n "$LR_KEY_ALIAS" || { echo "::error::Secret LR_KEY_ALIAS is empty or missing"; exit 1; }
+          test -s "$LR_KEYSTORE" || { echo "::error::Secret LR_KEYSTORE_BASE64 is empty or missing"; exit 1; }
+          keytool -list -keystore "$LR_KEYSTORE" -storepass "$LR_KEYSTORE_PASSWORD" -alias "$LR_KEY_ALIAS" >/dev/null \
+            || { echo "::error::Keystore cannot be read: check LR_KEYSTORE_BASE64 (must be base64 -w0 of the .jks), the store password and the alias"; exit 1; }
 
       - name: Build app and extensions
         env:
