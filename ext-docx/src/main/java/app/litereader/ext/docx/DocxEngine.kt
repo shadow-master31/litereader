@@ -90,7 +90,7 @@ class AndroidMeasurer(private val assets: AssetManager) : TextMeasurer {
     }
 
     fun paint(spec: FontSpec): Paint = paints.getOrPut(spec) {
-        Paint(Paint.ANTI_ALIAS_FLAG or Paint.SUBPIXEL_TEXT).apply {
+        Paint(Paint.ANTI_ALIAS_FLAG or Paint.SUBPIXEL_TEXT_FLAG).apply {
             typeface = typefaceFor(spec)
             // Sizes are in points because the page canvas is scaled to points; linear text keeps
             // glyph advances proportional, so measuring and drawing agree at every zoom.
