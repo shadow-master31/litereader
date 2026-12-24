@@ -41,6 +41,12 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
     kotlinOptions { jvmTarget = "17" }
+
+    packaging {
+        // The host loads this APK's code and .so files itself, so the libraries must be
+        // extracted to disk (nativeLibraryDir) instead of being mapped from inside the APK.
+        jniLibs { useLegacyPackaging = true }
+    }
 }
 
 dependencies {
