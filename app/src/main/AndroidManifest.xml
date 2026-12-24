@@ -1,86 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- No storage permission: files arrive through the system file picker or "Open with".
-         INTERNET is used only to read the extension index and download readers from the
-         configured GitHub source. The install/delete permissions let Android show its own
-         confirmation dialog when a reader is installed or removed. -->
-    <uses-permission android:name="android.permission.INTERNET" />
-    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
-    <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />
-
-    <!-- Package visibility (Android 11+): lets us discover installed reader extensions. -->
-    <queries>
-        <intent>
-            <action android:name="app.litereader.EXTENSION" />
-        </intent>
-    </queries>
-
     <application
         android:allowBackup="false"
-        android:icon="@mipmap/ic_launcher"
-        android:label="@string/app_name"
-        android:supportsRtl="true"
-        android:theme="@style/Theme.LiteReader">
+        android:label="PDF, e-books and more (MuPDF)"
+        android:hasCode="true">
 
-        <activity
-            android:name=".MainActivity"
-            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|smallestScreenSize|uiMode"
-            android:exported="true"
-            android:launchMode="singleTop">
-
+        <service
+            android:name=".ExtensionMarker"
+            android:exported="true">
             <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
+                <action android:name="app.litereader.EXTENSION" />
             </intent-filter>
+        </service>
 
-            <!-- "Open with" by MIME type -->
-            <intent-filter>
-                <action android:name="android.intent.action.VIEW" />
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="content" />
-                <data android:scheme="file" />
-                <data android:mimeType="application/pdf" />
-                <data android:mimeType="application/epub+zip" />
-                <data android:mimeType="application/x-mobipocket-ebook" />
-                <data android:mimeType="application/vnd.amazon.ebook" />
-                <data android:mimeType="application/x-fictionbook+xml" />
-                <data android:mimeType="application/x-fb2+xml" />
-                <data android:mimeType="application/x-cbz" />
-                <data android:mimeType="application/vnd.comicbook+zip" />
-                <data android:mimeType="application/vnd.ms-xpsdocument" />
-                <data android:mimeType="application/oxps" />
-                <data android:mimeType="application/vnd.openxmlformats-officedocument.wordprocessingml.document" />
-                <data android:mimeType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" />
-                <data android:mimeType="application/vnd.openxmlformats-officedocument.presentationml.presentation" />
-                <data android:mimeType="image/svg+xml" />
-            </intent-filter>
-
-            <!-- "Open with" for files whose MIME type is generic (octet-stream, */*) but
-                 whose name ends in a known extension -->
-            <intent-filter>
-                <action android:name="android.intent.action.VIEW" />
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="content" />
-                <data android:scheme="file" />
-                <data android:host="*" />
-                <data android:mimeType="*/*" />
-                <data android:pathPattern=".*\\.epub" />
-                <data android:pathPattern=".*\\.mobi" />
-                <data android:pathPattern=".*\\.fb2" />
-                <data android:pathPattern=".*\\.cbz" />
-                <data android:pathPattern=".*\\.xps" />
-                <data android:pathPattern=".*\\.oxps" />
-                <data android:pathPattern=".*\\.docx" />
-                <data android:pathPattern=".*\\.xlsx" />
-                <data android:pathPattern=".*\\.pptx" />
-            </intent-filter>
-        </activity>
-
-        <receiver
-            android:name=".ext.InstallResultReceiver"
-            android:exported="false" />
+        <meta-data android:name="litereader.api" android:value="1" />
+        <meta-data android:name="litereader.class" android:value="app.litereader.ext.mupdf.MuPdfExtension" />
+        <meta-data android:name="litereader.formats" android:value="pdf,xps,oxps,epub,mobi,fb2,cbz,svg,txt,html,htm,xhtml,jpg,jpeg,png,gif,bmp,tif,tiff,xlsx,pptx" />
+        <meta-data android:name="litereader.fallback" android:value="docx,docm,dotx" />
+        <meta-data android:name="litereader.title" android:value="PDF, e-books and more (MuPDF)" />
     </application>
 </manifest>
